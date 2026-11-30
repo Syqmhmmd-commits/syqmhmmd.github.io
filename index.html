@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Syqmhmmd // Hobbyist Kernel &amp; Android Tinkerer</title>
+  <meta name="description" content="Hobbyist custom kernel experiments, compiler debugging notes, and open-source side projects for Redmi Note 10S / POCO M5s (rosemary / MT6785).">
+  <meta name="theme-color" content="#06080f">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Syqmhmmd // Hobbyist Kernel &amp; Android Tinkerer">
+  <meta property="og:description" content="Custom kernel builds, low-level debugging notes, and side projects for rosemary (MT6785).">
+  <meta property="og:url" content="https://syqmhmmd-commits.github.io/syqmhmmd.github.io/">
+  <link rel="canonical" href="https://syqmhmmd-commits.github.io/syqmhmmd.github.io/">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ffb000'>_</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Critical dark fallback so page never flashes plain white -->
+  <style>
+    html, body { background-color: #06080f; color: #e2e8f0; margin: 0; font-family: 'IBM Plex Mono', monospace; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="sys-header">
+    <div class="header-inner">
+      <div class="sys-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>youthfx@rosemary</span>
+        <span class="status-pill">HOBBYIST</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#kernel">01. Repos</a>
+        <a href="#logs">02. Notes</a>
+        <a href="#about">03. About</a>
+        <a href="#contact" class="nav-cta">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="hero" class="hero-card">
+      <div class="boot-box">
+        <div class="log-line"><span class="time">[0.000]</span> Booting Syqmhmmd hobby log...</div>
+        <div class="log-line"><span class="time">[0.001]</span> Device: Redmi Note 10S / POCO M5s (<code>rosemary</code> / MT6785)</div>
+        <div class="log-line"><span class="time">[0.002]</span> Focus: Linux 4.19 / 4.14 kernels, Clang LTO, BBR, KernelSU Next</div>
+        <div class="log-line"><span class="time">[0.003]</span> Status: <span class="success">● Ready for tinkering</span></div>
+      </div>
+
+      <div class="hero-badge-row">
+        <span class="badge-amber">Custom Kernel Hobbyist</span>
+        <span class="badge-muted">Android &amp; Linux Tinkerer</span>
+      </div>
+
+      <h1 class="main-title">
+        Tinkering with custom kernels<br>
+        <span>&amp; low-level experiments.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Hobbyist custom kernel builder and Android tinkerer for <strong>Redmi Note 10S / POCO M5s</strong> (<code>rosemary</code> / MT6785). Experimenting with Clang Full LTO, CPU/GPU clock profiles, 16ms PELT, TCP BBR/BBRv3, and KernelSU Next in my spare time.
+      </p>
+
+      <div class="cmd-line" role="region" aria-label="Terminal prompt">
+        <span class="prompt">youthfx@rosemary:~$</span>
+        <span id="typed-cmd"></span>
+        <span class="cursor" aria-hidden="true">▋</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="https://rosemary-releases-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Releases Portal ↗
+        </a>
+        <a href="https://github.com/Syqmhmmd-commits" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          GitHub Profile ↗
+        </a>
+        <a href="https://t.me/youthfxx" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Telegram ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- REPOSITORIES -->
+    <section id="kernel" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 / REPOSITORIES</span>
+          <h2 class="section-title">Kernel Builds, Recoveries &amp; Side Repos</h2>
+        </div>
+        <div class="search-wrap">
+          <input id="repo-search" type="search" placeholder="Filter repos (eclipse, bbr, pbrp...)" aria-label="Filter repositories">
+        </div>
+      </div>
+
+      <div class="project-grid" id="github-repos">
+        <div class="repo-card skeleton">Fetching repositories from GitHub...</div>
+      </div>
+    </section>
+
+    <!-- DEBUGGING NOTES -->
+    <section id="logs" class="section-block">
+      <span class="section-kicker">02 / DEBUGGING NOTES</span>
+      <h2 class="section-title">Compiler &amp; Probe Tinkering Log</h2>
+
+      <div class="code-box">
+        <div class="code-header">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <code>note_bq2597x_rosemary.txt</code>
+        </div>
+        <div class="code-content">
+          <div class="note-row">
+            <span class="note-label">OBSERVATION</span>
+            <p>During Clang/LLVM builds, <code>bq2597x_charger_probe()</code> needed careful handling around optimizations and floating-point usage in kernel space.</p>
+          </div>
+          <div class="note-row">
+            <span class="note-label">TWEAK TESTED</span>
+            <p>Switched float calculations to integer fixed-point math (<code>div_u64</code>), tested <code>__attribute__((optnone))</code> on the probe path, and refined build flags.</p>
+          </div>
+          <div class="note-row">
+            <span class="note-label">OUTCOME</span>
+            <p>Charger probe initialized cleanly and fast-charging current reached <span class="success">~4758 mA</span> on a supported setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SIDE PROJECTS -->
+    <section id="about" class="section-block">
+      <span class="section-kicker">03 / ABOUT &amp; SIDE PROJECTS</span>
+      <h2 class="section-title">Just Tinkering &amp; Learning</h2>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Hobby Mindset</h3>
+          <p>I am a student tinkering with Linux kernels, custom recoveries, small CLI scripts, and simple web pages as a hobby.</p>
+          <p>No big corporate claims—just reading logs, testing builds on <code>rosemary</code>, fixing things when they break, and sharing notes.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Quick Links &amp; Utilities</h3>
+          <ul class="link-list">
+            <li>
+              <a href="https://rosemary-releases-web.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <strong>Eclipse Releases Web</strong>
+                <span>Searchable archive for Eclipse, Zenith &amp; recoveries + SHA256 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Syqmhmmd-commits/snatch-downloader-cli" target="_blank" rel="noopener noreferrer">
+                <strong>snatch-downloader-cli</strong>
+                <span>Python CLI video downloader built on yt-dlp ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Syqmhmmd-commits/recovery-rosemary" target="_blank" rel="noopener noreferrer">
+                <strong>recovery-rosemary</strong>
+                <span>OrangeFox, PBRP, and TWRP builds for rosemary ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h2>Let's Talk Hardware &amp; Tinkering</h2>
+        <p>Find me on GitHub or Telegram for kernel/recovery notes and hobby chatter.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/Syqmhmmd-commits" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://t.me/youthfxx" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+        <a href="https://rosemary-releases-web.vercel.app/" target="_blank" rel="noopener noreferrer">Releases ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Syqmhmmd (youthfx)</span>
+      <span>Redmi Note 10S / POCO M5s • rosemary</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
